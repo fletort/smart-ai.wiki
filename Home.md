@@ -12,4 +12,4 @@ Welcome to the **Smart-AI** planning and tracking workspace.
 ## 🧭 Project Tracking (`Tracking -`)
 *Live macro view of issue dependencies and execution order.*
 * **[Tracking - Execution Graph](Tracking---Execution-Graph)**
-* **[Tracking - Milestones Overview](Tracking---Milestones Overview)**
+* **[Tracking - Milestones Overview](Tracking---Milestones-Overview)**
