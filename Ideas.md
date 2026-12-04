@@ -4,6 +4,9 @@
 ## GitHub Native Planning & Hierarchy
 - **Macro Planning Status vs. Micro State Machine:** Use GitHub's native Planning Statuses (`Backlog`, `Todo`, `In Progress`, `Done`) strictly for human product prioritization, while keeping `status:*` labels as the fine-grained agentic state machine; optionally trigger `status:needs-refinement` automatically when a human moves an unrefined issue from `Backlog` to `Todo`.
 
+## Execution & Autonomous Dev Agent (`dev_router.py`)
+- **Headless Autonomy & Escalation Guardrail:** Because `dev_router.py` runs unattended in CI without an interactive Plan-mode dialogue, instruct the coding agent to resolve minor implementation ambiguities autonomously (choosing the simplest option aligned with `AGENTS.md` and documenting assumptions in the PR body), while escalating critical blockers by commenting on the issue and reverting its label to `status:needs-human-review`.
+
 ## FinOps, GreenOps & Observability
 
 ### Context & Phased Approach
