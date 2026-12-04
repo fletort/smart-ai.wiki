@@ -3,3 +3,26 @@
 
 ## GitHub Native Planning & Hierarchy
 - **Macro Planning Status vs. Micro State Machine:** Use GitHub's native Planning Statuses (`Backlog`, `Todo`, `In Progress`, `Done`) strictly for human product prioritization, while keeping `status:*` labels as the fine-grained agentic state machine; optionally trigger `status:needs-refinement` automatically when a human moves an unrefined issue from `Backlog` to `Todo`.
+
+## FinOps, GreenOps & Observability
+
+### Context & Phased Approach
+To avoid over-engineering during the initial framing of the agentic framework, cost and environmental tracking will follow a **two-step maturity path**:
+1. **Bootstrap Phase (Manual / External):** Rely on lightweight, external CI merge summaries (GitHub Actions API / Eco-CI) and provider billing dashboards to monitor development and early runs without coupling tracking logic to the core engine.
+2. **Native Phase (Built-in Framework Capability):** Integrate an event-driven observability layer directly into the framework lifecycle to track financial and environmental metrics per agent, task, and workflow run.
+
+### Feature Backlog & Ideas
+
+#### 1. Native LLM Cost & Token Accounting (FinOps)
+* **Automatic Token Metering:** Capture input, output, and cached tokens per LLM call via execution hooks/callbacks.
+* **Dynamic Cost Calculation:** Maintain a configurable pricing registry (cost per 1M tokens by model and provider) to compute real-time run costs.
+* **Budget Guardrails:** Define soft alerts and hard stop thresholds (e.g., max cost per workflow run, per session, or per PR/branch).
+
+#### 2. Compute & Environmental Impact Tracking (GreenOps)
+* **CI/CD & Runner Footprint:** Aggregate execution duration, CPU energy consumption (e.g., Eco-CI integration), and estimated CO₂e emissions per Pull Request or pipeline run.
+* **LLM Inference Carbon Estimation:** Estimate energy and carbon impact per model call based on token volume, model size/class, and hosting region carbon intensity.
+* **Branch / Feature Lifecycle Ledger:** Attach cumulative compute and LLM metrics to a specific feature branch or PR lifecycle up to merge.
+
+#### 3. Unified Execution Ledger & Reporting
+* **Structured Audit Log:** Export standardized telemetry traces (OpenTelemetry-compatible) linking agent decisions, tool calls, latency, dollar cost, and carbon footprint.
+* **Automated Merge / Run Summaries:** Generate human-readable Markdown summaries (for PR comments or run reports) breaking down resource consumption by agent role and step.
