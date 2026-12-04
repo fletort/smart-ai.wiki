@@ -12,3 +12,5 @@ Welcome to the **Smart-AI** planning and tracking workspace.
 *Live macro view of issue dependencies and execution order.*
 * **[Tracking - Execution Graph](Tracking---Execution-Graph)**
 
+*Futur Enhancement*
+* **[Ideas](Ideas)**
