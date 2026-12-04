@@ -8,7 +8,7 @@
 
 ### Context & Phased Approach
 To avoid over-engineering during the initial framing of the agentic framework, cost and environmental tracking will follow a **two-step maturity path**:
-1. **Bootstrap Phase (Manual / External):** Rely on lightweight, external CI merge summaries (GitHub Actions API / Eco-CI) and provider billing dashboards to monitor development and early runs without coupling tracking logic to the core engine.
+1. **Bootstrap Phase (Manual / Local CLI):** Run a local CLI command (`gh`) on demand before merging a branch to check cumulative CI duration, paired with manual checks on LLM provider billing dashboards. Zero CI configuration or repository overhead required.
 2. **Native Phase (Built-in Framework Capability):** Integrate an event-driven observability layer directly into the framework lifecycle to track financial and environmental metrics per agent, task, and workflow run.
 
 ### Feature Backlog & Ideas
