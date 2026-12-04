@@ -15,9 +15,9 @@ To avoid over-engineering during the initial framing of the agentic framework, c
 
 Associated PR message:
 ```md
-### 📊 PR Resource & Impact Summary
+### 🌱 PR Resource & Impact Summary
 
-#### ⚙️ CI / GitHub Actions
+#### 🔋 CI / GitHub Actions
 * **Total Run Time:** `5 min`
 * **Estimated Footprint:** `~0.75 gCO₂e` *(based on ~0.15 gCO₂e/min)*
 
