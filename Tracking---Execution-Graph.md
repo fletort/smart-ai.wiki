@@ -37,6 +37,6 @@ flowchart LR
 
     MERGE_EPIC -.->|unblocks dogfooding| T2_1
     
-    click EPIC1 "https://github.com/fletort/smart-ai/issues/2"
+    click T1_1 "https://github.com/fletort/smart-ai/issues/3"
 
 ```
