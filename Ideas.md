@@ -9,8 +9,26 @@
 ### Context & Phased Approach
 To avoid over-engineering during the initial framing of the agentic framework, cost and environmental tracking will follow a **two-step maturity path**:
 1. **Bootstrap Phase (Manual / Local CLI):** Run a local CLI command (`gh`) on demand before merging a branch to check cumulative CI duration, paired with manual checks on LLM provider billing dashboards. Zero CI configuration or repository overhead required.
+
 `gh run list --branch "branch-name" --limit 100 --json databaseId,startedAt,updatedAt \
   --jq '[.[] | ((.updatedAt | fromdateiso8601) - (.startedAt | fromdateiso8601))] | add / 60 | "Total : \(. | round) minutes"'`
+
+Associated PR message:
+```md
+### 📊 PR Resource & Impact Summary
+
+#### ⚙️ CI / GitHub Actions
+* **Total Run Time:** `5 min`
+* **Estimated Footprint:** `~0.75 gCO₂e` *(based on ~0.15 gCO₂e/min)*
+
+#### 🤖 LLM Usage (Implementation & Framing)
+* **Model(s):** `claude-3-7-sonnet` *(or your active model)*
+* **Tokens:** `125k` *(In: 100k / Out: 25k)*
+* **Direct Cost:** `$0.68` *(tracked via Cline)*
+* **Design / Brainstorming:** `External AI framing session (unmetered)`
+
+```
+
 2. **Native Phase (Built-in Framework Capability):** Integrate an event-driven observability layer directly into the framework lifecycle to track financial and environmental metrics per agent, task, and workflow run.
 
 ### Feature Backlog & Ideas
