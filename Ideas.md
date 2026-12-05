@@ -7,6 +7,11 @@
 ## Execution & Autonomous Dev Agent (`dev_router.py`)
 - **Headless Autonomy & Escalation Guardrail:** Because `dev_router.py` runs unattended in CI without an interactive Plan-mode dialogue, instruct the coding agent to resolve minor implementation ambiguities autonomously (choosing the simplest option aligned with `AGENTS.md` and documenting assumptions in the PR body), while escalating critical blockers by commenting on the issue and reverting its label to `status:needs-human-review`.
 
+## Git Hygiene & Pre-Merge Commit Polishing (Skill / Workflow)
+- **Pre-Merge Commit Cleanup Skill:** Create a reusable agent skill (for local assistants like Cline and future pre-merge automation) triggered right before merging a PR (`status:ready-to-merge` or Epic closure). It inspects `base..HEAD`, attaches review-fix commits to their original parent commits via `git commit --fixup`, consolidates related `chore:` commits (e.g., `AGENTS.md` updates) into a single commit with an expanded description, and runs non-interactive `GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash` followed by `git push --force-with-lease` prior to a clean **Rebase and merge**.
+
+
+
 ## FinOps, GreenOps & Observability
 
 ### Context & Phased Approach
