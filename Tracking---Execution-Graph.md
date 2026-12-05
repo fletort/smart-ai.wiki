@@ -14,8 +14,8 @@ flowchart LR
 
     subgraph EPIC1 ["Epic #1: Refinement Workflow [size:XXL]"]
         direction LR
-        T1_1["#1.1 Package & Config Loader<br/>(size:S)"]:::review
-        T1_2["#1.2 GitHub & LLM Clients<br/>(size:M)"]:::ready
+        T1_1["#1.1 Package & Config Loader<br/>(size:S)"]:::done
+        T1_2["#1.2 GitHub & LLM Clients<br/>(size:M)"]:::review
         T1_3["#1.3 Core refinement.py<br/>(size:M)"]:::blocked
         T1_4["#1.4 Master Action & Docs<br/>(size:S)"]:::blocked
         MERGE_EPIC(["Merge epic/1 ➔ develop"]):::blocked
