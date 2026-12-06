@@ -18,8 +18,7 @@
 To avoid over-engineering during the initial framing of the agentic framework, cost and environmental tracking will follow a **two-step maturity path**:
 1. **Bootstrap Phase (Manual / Local CLI):** Run a local CLI command (`gh`) on demand before merging a branch to check cumulative CI duration, paired with manual checks on LLM provider billing dashboards. Zero CI configuration or repository overhead required.
 
-`gh run list --branch "branch-name" --limit 100 --json databaseId,startedAt,updatedAt \
-  --jq '[.[] | ((.updatedAt | fromdateiso8601) - (.startedAt | fromdateiso8601))] | add / 60 | "Total : \(. | round) minutes"'`
+`gh run list --branch "branch-name" --limit 100 --json databaseId,startedAt,updatedAt --jq '[.[] | ((.updatedAt | fromdateiso8601) - (.startedAt | fromdateiso8601))] | add / 60 | "Total : \(. | round) minutes"'`
 
 Associated PR message:
 ```md
