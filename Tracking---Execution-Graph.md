@@ -15,16 +15,24 @@ flowchart LR
     subgraph EPIC1 ["Epic #1: Refinement Workflow [size:XXL]"]
         direction LR
         T1_1["#1.1 Package & Config Loader<br/>(size:S)"]:::done
-        T1_2["#1.2 GitHub & LLM Clients<br/>(size:M)"]:::review
-        T1_3["#1.3 Core refinement.py<br/>(size:M)"]:::blocked
-        T1_4["#1.4 Master Action & Docs<br/>(size:S)"]:::blocked
-        MERGE_EPIC(["Merge epic/1 ➔ develop"]):::blocked
+        T1_2["#1.2 GitHub & LLM Clients<br/>(size:M)"]:::done
+        T1_3["#1.3 Core refinement.py<br/>(size:M)"]:::done
+        T1_4["#1.4 Master Action & Docs<br/>(size:S)"]:::done
+        MERGE_EPIC(["Merge epic/1 ➔ develop"]):::review
 
         %% Dependency edges (execution flow)
         T1_1 --> T1_3
         T1_2 --> T1_3
         T1_3 --> T1_4
         T1_4 --> MERGE_EPIC
+    end
+
+    subgraph HARDENING ["Refinement Hardening (Pre-Epic #2)"]
+        direction LR
+        BUG_GOAL["Bug: Empty Goal Guardrail<br/>(size:S)"]:::ready
+        FEAT_SKILLS["Feat: Externalize Skills & Promptfoo<br/>(size:M)"]:::ready
+        FEAT_TOOLS["Feat: Read-Only Repo Tools<br/>(size:M)"]:::ready 
+        BUG_GOAL --> FEAT_SKILLS --> FEAT_TOOLS
     end
 
     %% Future roadmap nodes (preview)
@@ -35,11 +43,15 @@ flowchart LR
         T2_1 --> T2_2
     end
 
-    MERGE_EPIC -.->|unblocks dogfooding| T2_1
+    MERGE_EPIC -.->|unblocks dogfooding| BUG_GOAL
+    FEAT_TOOLS --> T2_1
     
     click T1_1 "https://github.com/fletort/smart-ai/issues/3"
     click T1_2 "https://github.com/fletort/smart-ai/issues/4"
     click T1_3 "https://github.com/fletort/smart-ai/issues/5"
     click T1_4 "https://github.com/fletort/smart-ai/issues/6"
+    click BUG_GOAL "https://github.com/fletort/smart-ai/issues/14"
+    click FEAT_SKILLS "https://github.com/fletort/smart-ai/issues/15"
+    click FEAT_TOOLS "https://github.com/fletort/smart-ai/issues/13"
 
 ```
