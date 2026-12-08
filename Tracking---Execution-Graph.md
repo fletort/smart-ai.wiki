@@ -18,7 +18,7 @@ flowchart LR
         T1_2["#1.2 GitHub & LLM Clients<br/>(size:M)"]:::done
         T1_3["#1.3 Core refinement.py<br/>(size:M)"]:::done
         T1_4["#1.4 Master Action & Docs<br/>(size:S)"]:::done
-        MERGE_EPIC(["Merge epic/1 ➔ develop"]):::review
+        MERGE_EPIC(["Merge epic/1 ➔ develop"]):::done
 
         %% Dependency edges (execution flow)
         T1_1 --> T1_3
@@ -29,7 +29,7 @@ flowchart LR
 
     subgraph HARDENING ["Refinement Hardening (Pre-Epic #2)"]
         direction LR
-        BUG_GOAL["Bug: Empty Goal Guardrail<br/>(size:S)"]:::ready
+        BUG_GOAL["Bug: Empty Goal Guardrail<br/>(size:S)"]:::done
         FEAT_SKILLS["Feat: Externalize Skills & Promptfoo<br/>(size:M)"]:::ready
         FEAT_TOOLS["Feat: Read-Only Repo Tools<br/>(size:M)"]:::ready 
         BUG_GOAL --> FEAT_SKILLS --> FEAT_TOOLS
